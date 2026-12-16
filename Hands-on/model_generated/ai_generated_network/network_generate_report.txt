@@ -1,0 +1,180 @@
+ST Edge AI Core v4.1.0-20732 33a7f37f5
+Created date          : 2026-10-27 14:14:29
+Parameters            : generate --model C:\ST\CubeAI_Studio_MOOC\model\model.h5 --batch-size 10 --mode target --optimization balanced --name network --verbosity 1 --c-api st-ai --target stm32g4 --memory-pool C:\Users\bartosz boryna\.stm32cubeaistudio\workspace\CubeAI_LAB1\.ai\mempools.json --workspace C:\Users\bartosz boryna\.stm32cubeaistudio\workspace\CubeAI_LAB1\.ai\run\generate-1\st_ai_ws --output C:\Users\bartosz boryna\.stm32cubeaistudio\workspace\CubeAI_LAB1\.ai\run\generate-1\st_ai_output
+
+Exec/report summary (generate)
+--------------------------------------------------------------------------------------------------------------------------
+model file         :   C:/ST/CubeAI_Studio_MOOC/model/model.h5                                                            
+type               :   keras                                                                                              
+c_name             :   network                                                                                            
+compression        :   lossless                                                                                           
+options            :   allocate-inputs, allocate-outputs, multi-heaps, use-lite-runtime, use-st-ai                        
+optimization       :   balanced                                                                                           
+target/series      :   stm32g4/stm32g4                                                                                    
+memory pool        :   C:\Users\bartosz boryna\.stm32cubeaistudio\workspace\CubeAI_LAB1\.ai\mempools.json                 
+workspace dir      :   C:/Users/bartosz boryna/.stm32cubeaistudio/workspace/CubeAI_LAB1/.ai/run/generate-1/st_ai_ws       
+output dir         :   C:/Users/bartosz boryna/.stm32cubeaistudio/workspace/CubeAI_LAB1/.ai/run/generate-1/st_ai_output   
+model_fmt          :   float                                                                                              
+model_name         :   model                                                                                              
+model_hash         :   0x9df262603fbb2db4bb0958a2dfd8abd3                                                                 
+params #           :   12,075 items (47.17 KiB)                                                                           
+--------------------------------------------------------------------------------------------------------------------------
+input 1/1          :   'input_0', f32<1x1x26x3>, 312 Bytes, activations                                                   
+output 1/1         :   'dense_41', f32<1x1x3>, 12 Bytes, activations                                                      
+macc               :   24,120                                                                                             
+weights (ro)       :   48,300 B (47.17 KiB) (1 segment)                                                                   
+activations (rw)   :   1,760 B (1.72 KiB) (1 segment) *                                                                   
+ram (total)        :   1,760 B (1.72 KiB) = 1,760 + 0 + 0                                                                 
+--------------------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+ 
+ Memory-pools summary (activations/ domain)
+ --------------- ---- ------------------------ --------- 
+ name            id   used                     buffer#   
+ --------------- ---- ------------------------ --------- 
+ RAM             0    1.72 KiB (1.3%)          11        
+ weights_array   1    47.17 KiB (4830000.0%)   8         
+ --------------- ---- ------------------------ --------- 
+
+Model name - model
+------ ----------------------------------- ----------------- --------------- -------- ------------------ --- --------------- ----------------- ------------------------------- 
+m_id   layer (type,original)               oshape            param/size          macc       connected to   | c_size          c_macc            c_type                          
+------ ----------------------------------- ----------------- --------------- -------- ------------------ --- --------------- ----------------- ------------------------------- 
+0      input_0 (Input, None)               [b:1,h:26,c:3]                                                  | +640(+100.0%)   +3,856(+100.0%)   Conv2D_/Nonlinearity_[0, 1]     
+       conv1d_35_conv2d (Conv2D, Conv1D)   [b:1,h:24,c:16]   160/640            3,472            input_0   | -640(-100.0%)   -3,472(-100.0%)   
+       conv1d_35 (Nonlinearity, Conv1D)    [b:1,h:24,c:16]                        384   conv1d_35_conv2d   |                 -384(-100.0%)     
+------ ----------------------------------- ----------------- --------------- -------- ------------------ --- --------------- ----------------- ------------------------------- 
+1      conv1d_36_conv2d (Conv2D, Conv1D)   [b:1,h:22,c:8]    392/1,568          8,456          conv1d_35   |                 +176(+2.1%)       Conv2D_/Nonlinearity_[2, 3]     
+       conv1d_36 (Nonlinearity, Conv1D)    [b:1,h:22,c:8]                         176   conv1d_36_conv2d   |                 -176(-100.0%)     
+------ ----------------------------------- ----------------- --------------- -------- ------------------ --- --------------- ----------------- ------------------------------- 
+3      flatten_20 (Reshape, Flatten)       [b:1,c:176]                                         conv1d_36   |                                   
+------ ----------------------------------- ----------------- --------------- -------- ------------------ --- --------------- ----------------- ------------------------------- 
+4      dense_40_dense (Dense, Dense)       [b:1,c:64]        11,328/45,312     11,328         flatten_20   |                 +64(+0.6%)        Dense_/Nonlinearity_[4, 5]      
+       dense_40 (Nonlinearity, Dense)      [b:1,c:64]                              64     dense_40_dense   |                 -64(-100.0%)      
+------ ----------------------------------- ----------------- --------------- -------- ------------------ --- --------------- ----------------- ------------------------------- 
+5      dense_41_dense (Dense, Dense)       [b:1,c:3]         195/780              195           dense_40   |                 +45(+23.1%)       Dense_/Nonlinearity_[o][6, 7]   
+       dense_41 (Nonlinearity, Dense)      [b:1,c:3]                               45     dense_41_dense   |                 -45(-100.0%)      
+       stai_output_0 (Output, None)                                                             dense_41   |                                   
+------ ----------------------------------- ----------------- --------------- -------- ------------------ --- --------------- ----------------- ------------------------------- 
+model/c-model: macc=24,120/24,120  weights=48,300/48,300  activations=--/1,760 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : model
+c-name                : network
+c-node #              : 8
+c-array #             : 19
+activations size      : 1760 (1 segment)
+weights size          : 48300 (1 segment)
+macc                  : 24120
+inputs                : ['input_0_output']
+outputs               : ['dense_41_output']
+
+C-Arrays (19)
+------ --------------------------- ------------- ----------------- ------------- --------- 
+c_id   name (*_array)              item/size     domain/mem-pool   c-type        comment   
+------ --------------------------- ------------- ----------------- ------------- --------- 
+0      conv1d_35_conv2d_bias       16/64         weights/weights   const float             
+1      conv1d_35_conv2d_output     384/1536      activations/RAM   float                   
+2      conv1d_35_conv2d_scratch0   9/36          activations/RAM   float                   
+3      conv1d_35_conv2d_weights    144/576       weights/weights   const float             
+4      conv1d_35_output            384/1536      activations/RAM   float                   
+5      conv1d_36_conv2d_bias       8/32          weights/weights   const float             
+6      conv1d_36_conv2d_output     176/704       activations/RAM   float                   
+7      conv1d_36_conv2d_scratch0   48/192        activations/RAM   float                   
+8      conv1d_36_conv2d_weights    384/1536      weights/weights   const float             
+9      conv1d_36_output            176/704       activations/RAM   float                   
+10     dense_40_dense_bias         64/256        weights/weights   const float             
+11     dense_40_dense_output       64/256        activations/RAM   float                   
+12     dense_40_dense_weights      11264/45056   weights/weights   const float             
+13     dense_40_output             64/256        activations/RAM   float                   
+14     dense_41_dense_bias         3/12          weights/weights   const float             
+15     dense_41_dense_output       3/12          activations/RAM   float                   
+16     dense_41_dense_weights      192/768       weights/weights   const float             
+17     dense_41_output             3/12          activations/RAM   float         /output   
+18     input_0_output              78/312        activations/RAM   float         /input    
+------ --------------------------- ------------- ----------------- ------------- --------- 
+
+C-Layers (8)
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+c_id   name (*_layer)     id   layer_type      macc    rom     tensors                        shape (array id)      
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+0      conv1d_35_conv2d   0    Conv2D          3472    640     I: input_0_output              f32<1x1x26x3> (18)    
+                                                               S: conv1d_35_conv2d_scratch0                         
+                                                               W: conv1d_35_conv2d_weights    f32<1x16x3x1x3> (3)   
+                                                               W: conv1d_35_conv2d_bias       f32<1x16> (0)         
+                                                               O: conv1d_35_conv2d_output     f32<1x1x24x16> (1)    
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+1      conv1d_35          0    Nonlinearity    384     0       I: conv1d_35_conv2d_output     f32<1x1x24x16> (1)    
+                                                               O: conv1d_35_output            f32<1x1x24x16> (4)    
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+2      conv1d_36_conv2d   1    Conv2D          8456    1568    I: conv1d_35_output            f32<1x1x24x16> (4)    
+                                                               S: conv1d_36_conv2d_scratch0                         
+                                                               W: conv1d_36_conv2d_weights    f32<1x8x3x1x16> (8)   
+                                                               W: conv1d_36_conv2d_bias       f32<1x8> (5)          
+                                                               O: conv1d_36_conv2d_output     f32<1x1x22x8> (6)     
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+3      conv1d_36          1    Nonlinearity    176     0       I: conv1d_36_conv2d_output     f32<1x1x22x8> (6)     
+                                                               O: conv1d_36_output            f32<1x1x22x8> (9)     
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+4      dense_40_dense     4    Dense           11328   45312   I: conv1d_36_output            f32<1x1x22x8> (9)     
+                                                               W: dense_40_dense_weights      f32<1x64x176> (12)    
+                                                               W: dense_40_dense_bias         f32<1x64> (10)        
+                                                               O: dense_40_dense_output       f32<1x1x64> (11)      
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+5      dense_40           4    Nonlinearity    64      0       I: dense_40_dense_output       f32<1x1x64> (11)      
+                                                               O: dense_40_output             f32<1x1x64> (13)      
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+6      dense_41_dense     5    Dense           195     780     I: dense_40_output             f32<1x1x64> (13)      
+                                                               W: dense_41_dense_weights      f32<1x3x64> (16)      
+                                                               W: dense_41_dense_bias         f32<1x3> (14)         
+                                                               O: dense_41_dense_output       f32<1x1x3> (15)       
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+7      dense_41           5    Nonlinearity    45      0       I: dense_41_dense_output       f32<1x1x3> (15)       
+                                                               O: dense_41_output             f32<1x1x3> (17)       
+------ ------------------ ---- --------------- ------- ------- ------------------------------ --------------------- 
+
+
+
+Number of operations per c-layer
+------- ------ ---------------------------- -------- -------------- 
+c_id    m_id   name (type)                       #op           type 
+------- ------ ---------------------------- -------- -------------- 
+0       0      conv1d_35_conv2d (Conv2D)       3,472   smul_f32_f32 
+1       0      conv1d_35 (Nonlinearity)          384     op_f32_f32 
+2       1      conv1d_36_conv2d (Conv2D)       8,456   smul_f32_f32 
+3       1      conv1d_36 (Nonlinearity)          176     op_f32_f32 
+4       4      dense_40_dense (Dense)         11,328   smul_f32_f32 
+5       4      dense_40 (Nonlinearity)            64     op_f32_f32 
+6       5      dense_41_dense (Dense)            195   smul_f32_f32 
+7       5      dense_41 (Nonlinearity)            45     op_f32_f32 
+------- ------ ---------------------------- -------- -------------- 
+total                                         24,120 
+
+Number of operation types
+---------------- -------- ----------- 
+operation type          #           % 
+---------------- -------- ----------- 
+smul_f32_f32       23,451       97.2% 
+op_f32_f32            669        2.8% 
+
+Complexity report (model)
+------ ------------------ ------------------------- ------------------------- -------- 
+m_id   name               c_macc                    c_rom                     c_id     
+------ ------------------ ------------------------- ------------------------- -------- 
+0      input_0            ||||||            16.0%   |                  1.3%   [0, 1]   
+1      conv1d_36_conv2d   ||||||||||||      35.8%   |                  3.2%   [2, 3]   
+4      dense_40_dense     ||||||||||||||||  47.2%   ||||||||||||||||  93.8%   [4, 5]   
+5      dense_41_dense     |                  1.0%   |                  1.6%   [6, 7]   
+------ ------------------ ------------------------- ------------------------- -------- 
+macc=24,120 weights=48,300 act=1,760 ram_io=0
+
+Generated files (5)
+-------------------------------------------------------------------------------------------------------------------- ---------- 
+C:/Users/bartosz boryna/.stm32cubeaistudio/workspace/CubeAI_LAB1/.ai/run/generate-1/st_ai_output/network_data.h          0.9 KB 
+C:/Users/bartosz boryna/.stm32cubeaistudio/workspace/CubeAI_LAB1/.ai/run/generate-1/st_ai_output/network_data.c        129.1 KB 
+C:/Users/bartosz boryna/.stm32cubeaistudio/workspace/CubeAI_LAB1/.ai/run/generate-1/st_ai_output/network.h              19.6 KB 
+C:/Users/bartosz boryna/.stm32cubeaistudio/workspace/CubeAI_LAB1/.ai/run/generate-1/st_ai_output/network.c              30.1 KB 
+C:/Users/bartosz boryna/.stm32cubeaistudio/workspace/CubeAI_LAB1/.ai/run/generate-1/st_ai_output/network_details.h       4.2 KB 

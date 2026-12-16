@@ -1,0 +1,32 @@
+
+Text and source code to be copy/paste
+
+1. Include paths
+
+../Middlewares/ST/AI/Inc
+
+../Middlewares/ST/AI/Misc/Inc
+
+
+2. Library name and path
+
+:NetworkRuntime1210_CM4_GCC.a
+
+../Middlewares/ST/AI/Lib
+
+
+3. bsp_ai.h
+
+#define UartHandle hlpuart1
+#define MX_UARTx_Init MX_LPUART1_UART_Init
+void MX_LPUART1_UART_Init(void);
+
+
+4. main.c
+
+#include "app_x-cube-ai.h"
+
+STM32CubeAI_Studio_AI_Init();
+
+STM32CubeAI_Studio_AI_Process();
+
